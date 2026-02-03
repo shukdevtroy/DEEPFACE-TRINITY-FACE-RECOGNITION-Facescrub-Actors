@@ -384,6 +384,9 @@ def create_gradio_interface():
         border-radius: 10px;
         margin-bottom: 20px;
     }
+    .main-header h1{
+        color: white;
+    }
     """
     
     # Load actor names
