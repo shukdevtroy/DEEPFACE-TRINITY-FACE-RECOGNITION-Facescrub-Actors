@@ -414,16 +414,6 @@ def create_gradio_interface():
                 with gr.Row():
                     predict_btn = gr.Button("🔍 Recognize Actor", variant="primary", size="lg")
                     clear_btn = gr.ClearButton(components=[input_image], value="🗑️ Clear", size="lg")
-                
-                # Actor list accordion with search
-                with gr.Accordion("📋 Available Actors for Recognition", open=False):
-                    gr.Markdown("### Search Actors")
-                    search_box = gr.Textbox(
-                        placeholder="🔍 Type to search for an actor...",
-                        show_label=False,
-                        container=False
-                    )
-                    actor_display = gr.HTML(filter_actors("", all_actors))
             
             with gr.Column(scale=1):
                 # Output section
@@ -453,6 +443,16 @@ def create_gradio_interface():
             - **Prediction Method**: """ + ("Ensemble (3 models)" if USE_ENSEMBLE else "Single Model") + """
             - **Top Predictions Shown**: """ + str(TOP_K) + """
             """)
+
+        # Actor list accordion with search
+        with gr.Accordion("📋 Available Actors for Recognition", open=False):
+            gr.Markdown("### Search Actors")
+            search_box = gr.Textbox(
+                placeholder="🔍 Type to search for an actor...",
+                show_label=False,
+                container=False
+            )
+            actor_display = gr.HTML(filter_actors("", all_actors))
         
         # Connect the predict button
         predict_btn.click(
