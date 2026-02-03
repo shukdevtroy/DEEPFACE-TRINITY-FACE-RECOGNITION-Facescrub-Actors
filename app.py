@@ -384,9 +384,6 @@ def create_gradio_interface():
         border-radius: 10px;
         margin-bottom: 20px;
     }
-    .main-header h1{
-        color: white;
-    }
     """
     
     # Load actor names
@@ -396,7 +393,7 @@ def create_gradio_interface():
         # Header
         gr.HTML("""
             <div class="main-header">
-                <h1>🎬 DEEPFACE-TRINITY FACE RECOGNITION SYSTEM (FACESCRUB-ACTORS)</h1>
+                <h1 style='color: white;'>🎬 DEEPFACE-TRINITY FACE RECOGNITION SYSTEM (FACESCRUB-ACTORS)</h1>
                 <p style='font-size: 18px; margin: 10px 0 0 0;'>Upload a photo to identify the celebrity actor</p>
             </div>
         """)
