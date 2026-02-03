@@ -422,6 +422,16 @@ def create_gradio_interface():
                 output_plot = gr.Plot(label="Visualization")
                 output_text = gr.Markdown(label="Detailed Results")
                 output_labels = gr.Label(num_top_classes=TOP_K, label="Top Predictions")
+
+        # Actor list accordion with search
+        with gr.Accordion("📋 Available Actors for Recognition", open=False):
+            gr.Markdown("### Search Actors")
+            search_box = gr.Textbox(
+                placeholder="🔍 Type to search for an actor...",
+                show_label=False,
+                container=False
+            )
+            actor_display = gr.HTML(filter_actors("", all_actors))
         
         # Info section
         with gr.Accordion("ℹ️ How to Use", open=False):
@@ -443,16 +453,6 @@ def create_gradio_interface():
             - **Prediction Method**: """ + ("Ensemble (3 models)" if USE_ENSEMBLE else "Single Model") + """
             - **Top Predictions Shown**: """ + str(TOP_K) + """
             """)
-
-        # Actor list accordion with search
-        with gr.Accordion("📋 Available Actors for Recognition", open=False):
-            gr.Markdown("### Search Actors")
-            search_box = gr.Textbox(
-                placeholder="🔍 Type to search for an actor...",
-                show_label=False,
-                container=False
-            )
-            actor_display = gr.HTML(filter_actors("", all_actors))
         
         # Connect the predict button
         predict_btn.click(
